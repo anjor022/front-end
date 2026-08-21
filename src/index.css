@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: #04060a;
+  color: #c2ecf3;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* Aerospace grid backdrop */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(47, 169, 200, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 169, 200, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-grid-fine {
+  background-image:
+    linear-gradient(rgba(47, 169, 200, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 169, 200, 0.03) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Scanline overlay */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(47, 169, 200, 0.015) 2px,
+    rgba(47, 169, 200, 0.015) 3px
+  );
+  pointer-events: none;
+}
+
+/* Custom scrollbar — thin technical */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(7, 11, 18, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(47, 169, 200, 0.25);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(47, 169, 200, 0.4);
+}
+
+/* Panel base */
+.panel {
+  background: linear-gradient(180deg, rgba(13, 19, 28, 0.9) 0%, rgba(7, 11, 18, 0.95) 100%);
+  border: 1px solid rgba(47, 169, 200, 0.15);
+  position: relative;
+}
+
+.panel-header {
+  border-bottom: 1px solid rgba(47, 169, 200, 0.12);
+  background: rgba(18, 26, 38, 0.6);
+}
+
+/* Corner ticks for technical feel */
+.corner-ticks::before,
+.corner-ticks::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: rgba(47, 169, 200, 0.4);
+}
+.corner-ticks::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.corner-ticks::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* Status dot */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Telemetry value */
+.tlm-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Subtle glow text */
+.glow-ice {
+  text-shadow: 0 0 8px rgba(47, 169, 200, 0.5);
+}
+.glow-nominal {
+  text-shadow: 0 0 8px rgba(62, 224, 143, 0.5);
+}
+.glow-warning {
+  text-shadow: 0 0 8px rgba(255, 181, 71, 0.5);
+}
+.glow-critical {
+  text-shadow: 0 0 8px rgba(255, 77, 94, 0.6);
+}
+
+/* Bar fill transitions */
+.bar-fill {
+  transition: width 0.4s ease, background-color 0.3s ease;
+}
+
+/* Canvas container */
+.canvas-wrap {
+  position: relative;
+  background: radial-gradient(ellipse at 60% 40%, #0a121e 0%, #04060a 70%);
+}
